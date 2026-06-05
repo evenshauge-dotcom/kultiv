@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Kultiv">
+<meta name="theme-color" content="#263d26">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>Kultiv</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --moss:#263d26;--moss-mid:#3d6b3d;--moss-light:#e4ede4;--moss-pale:#f1f6f1;--moss-btn:#2f4d2f;
+  --cream:#f8f6f0;--cream2:#f2efe8;--warm:#7a5c10;--warm-light:#faf0d4;--warm-mid:#c49520;
+  --text:#161e16;--text2:#4a5e4a;--text3:#85998a;
+  --bdr:#cddacd;--bdr2:#b8ccb8;
+  --dbg:#fff1f0;--dbdr:#f2b0ae;--dtxt:#842020;
+  --wbg:#fffaed;--wbdr:#e6ca78;--wtxt:#6e4f08;
+}
+html,body{height:100%;overflow:hidden;font-family:'DM Sans',sans-serif;background:var(--moss)}
+#app{height:100%;display:flex;flex-direction:column;max-width:430px;margin:0 auto;background:var(--cream);position:relative;overflow:hidden}
+.nav{background:var(--moss);display:flex;padding:0 4px env(safe-area-inset-bottom,10px);flex-shrink:0}
+.nb{flex:1;padding:10px 2px 8px;display:flex;flex-direction:column;align-items:center;gap:3px;border:none;background:transparent;cursor:pointer;border-radius:11px}
+.nb i{font-size:20px;color:#7aaa7a}
+.nb span{font-size:9px;color:#6a8e6a}
+.nb.on{background:rgba(255,255,255,.14)}
+.nb.on i,.nb.on span{color:#e6f2e6}
+.nb.on span{color:#b8d8b8}
+.scr{display:none;flex:1;overflow-y:auto;overflow-x:hidden;background:var(--cream);-webkit-overflow-scrolling:touch}
+.scr.on{display:flex;flex-direction:column}
+.hdr{background:var(--moss);padding:env(safe-area-inset-top,16px) 20px 22px;flex-shrink:0}
+.hdr h1{font-family:'Lora',serif;color:#e6f2e6;font-size:26px;font-weight:400;line-height:1.25;margin-bottom:4px}
+.hdr h2{font-family:'Lora',serif;color:#e6f2e6;font-size:21px;font-weight:400}
+.hdr p{color:#7aaa7a;font-size:12.5px;margin-top:3px}
+.hdr em{font-family:'Lora',serif;font-style:italic;color:#b8d8b8}
+.back-btn{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.14);border:none;color:#b8d8b8;font-family:'DM Sans',sans-serif;font-size:13px;padding:5px 12px;border-radius:100px;cursor:pointer;margin-bottom:11px}
+.body{padding:16px;flex:1}
+.lbl{font-size:10.5px;font-weight:500;color:var(--text3);letter-spacing:.09em;text-transform:uppercase;margin-bottom:9px}
+.fl{font-size:12px;font-weight:500;color:var(--text2);margin-bottom:5px}
+.card{background:#fff;border:.5px solid var(--bdr);border-radius:18px;padding:14px;margin-bottom:10px}
+.card.clickable{cursor:pointer}
+.card.clickable:active{opacity:.85}
+.bn{font-size:15px;font-weight:500;color:var(--text)}
+.bs{font-size:12px;color:var(--text3);margin-top:2px}
+.bdg{font-size:11px;padding:3px 10px;border-radius:100px;font-weight:500}
+.ba{background:#e0ede0;color:#1e4a1e}
+.progbar{height:3px;background:var(--bdr);border-radius:3px;margin:9px 0 7px;overflow:hidden}
+.progfill{height:100%;border-radius:3px;background:var(--moss-mid)}
+.meta{display:flex;gap:10px;flex-wrap:wrap}
+.meta span{font-size:11.5px;color:var(--text2)}
+.fi{background:#fff;border:.5px solid var(--bdr2);border-radius:14px;padding:10px 12px;font-size:14px;font-family:'DM Sans',sans-serif;color:var(--text);width:100%;outline:none}
+.fi:focus{border-color:var(--moss-mid)}
+.fiu{background:var(--moss-light);border:.5px solid var(--bdr);border-radius:14px;padding:10px 12px;font-size:13px;color:var(--moss);font-weight:500;white-space:nowrap;flex-shrink:0}
+.frow{display:flex;gap:7px;margin-bottom:12px}
+textarea.fi{resize:none;font-size:13px;line-height:1.55}
+.seg{display:flex;background:var(--moss-light);border-radius:11px;padding:3px;margin-bottom:13px;gap:3px}
+.sb{flex:1;padding:8px 4px;border:none;background:transparent;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text2);border-radius:9px;cursor:pointer}
+.sb.on{background:var(--moss);color:#e6f2e6;font-weight:500}
+.tg{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:13px}
+.tc{background:#fff;border:.5px solid var(--bdr);border-radius:18px;padding:13px;cursor:pointer}
+.tc.on{border-color:var(--moss-mid);background:var(--moss-pale)}
+.tc-ico{font-size:22px;margin-bottom:6px}
+.tc-n{font-size:13px;font-weight:500;color:var(--text)}
+.tc-d{font-size:11px;color:var(--text3);margin-top:2px}
+.ir{display:flex;gap:5px;margin-bottom:6px;align-items:center}
+.ir .fi{font-size:13px;padding:9px 11px}
+.rm{background:none;border:none;color:var(--text3);cursor:pointer;font-size:22px;padding:2px 4px;line-height:1;flex-shrink:0}
+.add-i{background:none;border:.5px dashed var(--bdr2);border-radius:14px;color:var(--text3);font-size:13px;padding:9px;width:100%;cursor:pointer;font-family:'DM Sans',sans-serif;margin-bottom:11px}
+.tot{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;background:var(--moss-pale);border:.5px solid var(--bdr);border-radius:14px;margin-bottom:12px}
+.rs{background:var(--moss-pale);border:.5px solid var(--bdr);border-radius:14px;padding:12px;margin:10px 0}
+.rr{display:flex;justify-content:space-between;padding:5px 0}
+.rr:not(:last-child){border-bottom:.5px solid var(--bdr)}
+.rk{font-size:12.5px;color:var(--text2)}
+.rv{font-size:13px;font-weight:500;color:var(--text)}
+.al{border-radius:14px;padding:10px 12px;margin:8px 0;font-size:12px;line-height:1.55;display:flex;gap:8px}
+.al i{font-size:16px;flex-shrink:0;margin-top:1px}
+.al-d{background:var(--dbg);border:.5px solid var(--dbdr);color:var(--dtxt)}
+.al-w{background:var(--wbg);border:.5px solid var(--wbdr);color:var(--wtxt)}
+.al-o{background:var(--moss-pale);border:.5px solid var(--bdr);color:#1e4a1e}
+.btn{width:100%;padding:14px;background:var(--moss-btn);border:none;border-radius:18px;color:#e6f2e6;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:4px}
+.btn-ghost{width:100%;padding:12px;background:none;border:.5px solid var(--bdr2);border-radius:18px;color:var(--text2);font-family:'DM Sans',sans-serif;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;margin-top:8px}
+.btn-danger{width:100%;padding:12px;background:none;border:.5px solid var(--dbdr);border-radius:18px;color:var(--dtxt);font-family:'DM Sans',sans-serif;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;margin-top:8px}
+.divider{height:.5px;background:var(--bdr);margin:13px 0}
+.sw{margin-bottom:14px}
+.st{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px}
+.st label{font-size:12px;font-weight:500;color:var(--text2)}
+.pll{background:var(--moss-light);color:var(--moss);font-size:12px;font-weight:500;padding:3px 10px;border-radius:100px;min-width:52px;text-align:center}
+.slider-track{position:relative;height:24px;display:flex;align-items:center;cursor:pointer;touch-action:none}
+.slider-rail{position:absolute;left:0;right:0;height:4px;background:var(--bdr2);border-radius:100px}
+.slider-fill{position:absolute;left:0;height:4px;background:var(--moss-mid);border-radius:100px}
+.slider-thumb{position:absolute;width:22px;height:22px;background:#fff;border:2.5px solid var(--moss-mid);border-radius:50%;transform:translateX(-50%);box-shadow:0 1px 5px rgba(0,0,0,.2);cursor:grab}
+.lb{background:#fff;border:.5px solid var(--bdr);border-radius:18px;margin-bottom:11px;overflow:hidden}
+.lbt{padding:13px 14px;border-bottom:.5px solid var(--bdr);display:flex;justify-content:space-between;align-items:flex-start}
+.tl{padding:12px 14px}
+.tli{display:flex;gap:9px;margin-bottom:9px}
+.tld{width:7px;height:7px;border-radius:50%;background:var(--moss-mid);margin-top:6px;flex-shrink:0}
+.tlc{flex:1}
+.tlt{font-size:11px;color:var(--text3)}
+.tln{font-size:13px;color:var(--text);margin-top:2px;line-height:1.4}
+.tc2{display:inline-flex;align-items:center;gap:3px;background:var(--warm-light);color:var(--warm);font-size:11px;padding:2px 8px;border-radius:100px;margin-top:4px}
+.anr{padding:9px 13px;border-top:.5px solid var(--bdr);display:flex;gap:7px}
+.ni{flex:1;background:var(--moss-pale);border:.5px solid var(--bdr);border-radius:10px;padding:8px 11px;font-size:13px;font-family:'DM Sans',sans-serif;color:var(--text);outline:none}
+.ns{background:var(--moss);border:none;border-radius:9px;padding:8px 12px;color:#e6f2e6;cursor:pointer}
+.tcard{background:#fff;border:.5px solid var(--bdr);border-radius:18px;margin:0 14px 12px;padding:18px}
+.tcard-pull{margin-top:-18px}
+.mss{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.ms{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:11px;border:.5px solid var(--bdr)}
+.ms.p{background:var(--moss-pale)}
+.msd{width:8px;height:8px;border-radius:50%;background:var(--bdr2);flex-shrink:0}
+.msd.g{background:var(--moss-mid)}
+.msd.a{background:var(--warm-mid)}
+.msl{flex:1;font-size:13px;color:var(--text)}
+.mst{font-size:11px;color:var(--text3)}
+.tmp-row{display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--warm-light);border-radius:11px;border:.5px solid #e0c870}
+.tmp-row i{color:var(--warm);font-size:17px}
+.folder{background:#fff;border:.5px solid var(--bdr);border-radius:18px;margin-bottom:10px;overflow:hidden}
+.folder-hdr{display:flex;align-items:center;gap:12px;padding:14px;cursor:pointer}
+.folder-ico{width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:20px}
+.folder-name{font-size:15px;font-weight:500;color:var(--text)}
+.folder-sub{font-size:12px;color:var(--text3);margin-top:2px}
+.folder-body{display:none;border-top:.5px solid var(--bdr);padding:10px}
+.folder-body.op{display:block}
+.cat-hdr{font-size:10.5px;font-weight:500;color:var(--text2);text-transform:uppercase;letter-spacing:.07em;margin:12px 0 7px;padding-left:2px}
+.cat-hdr:first-child{margin-top:0}
+.rc{background:var(--cream);border:.5px solid var(--bdr);border-radius:14px;margin-bottom:7px;overflow:hidden}
+.rch{display:flex;align-items:flex-start;padding:11px 12px;gap:9px;cursor:pointer}
+.rcn{font-size:13px;font-weight:500;color:var(--text)}
+.rcs{font-size:11px;color:var(--text3);margin-top:1px}
+.rctags{display:flex;gap:4px;flex-wrap:wrap;margin-top:5px}
+.rctag{font-size:10px;padding:2px 7px;background:var(--moss-light);color:var(--moss);border-radius:100px;font-weight:500}
+.rcd{display:none;padding:0 11px 11px;border-top:.5px solid var(--bdr)}
+.rcd.op{display:block}
+.rcd p{font-size:13px;color:var(--text2);line-height:1.65;margin-top:8px}
+.rcd ul{font-size:13px;color:var(--text2);line-height:1.9;padding-left:14px;margin-top:6px}
+.rcd-hdr{font-size:10px;font-weight:500;color:var(--text2);text-transform:uppercase;letter-spacing:.07em;margin-top:8px;margin-bottom:4px}
+.add-own{width:100%;padding:12px;background:none;border:.5px dashed var(--bdr2);border-radius:14px;color:var(--text3);font-family:'DM Sans',sans-serif;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:8px}
+.empty-st{text-align:center;padding:32px 0;color:var(--text3);font-size:13px;line-height:1.7}
+.inoc-box{background:var(--moss-pale);border:.5px solid var(--bdr);border-radius:14px;padding:12px;margin:10px 0}
+.f2-box{background:var(--warm-light);border:.5px solid var(--wbdr);border-radius:14px;padding:12px;margin-bottom:12px}
+.bread-chips{display:flex;gap:7px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px;scrollbar-width:none}
+.bread-chips::-webkit-scrollbar{display:none}
+.bread-chip{border:.5px solid var(--bdr);border-radius:10px;padding:8px 14px;flex-shrink:0;cursor:pointer;background:#fff;font-size:13px;font-weight:500;color:var(--text)}
+.bread-chip.on{border-color:var(--moss-mid);background:var(--moss-pale);color:var(--moss)}
+.bread-toggle{border:.5px solid var(--bdr2);border-radius:14px;padding:10px;width:100%;background:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text2);margin-bottom:12px}
+.bread-toggle.active{background:var(--moss-pale);border-color:var(--moss-mid);color:var(--moss);font-weight:500}
+.save-bread-banner{background:var(--warm-light);border:.5px solid var(--wbdr);border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:9px;margin-bottom:12px}
+.save-settings-row{display:flex;align-items:center;justify-content:space-between;background:var(--moss-pale);border:.5px solid var(--bdr);border-radius:14px;padding:10px 13px;margin-top:10px;gap:10px}
+.save-settings-lbl{font-size:12px;color:var(--text2);display:flex;align-items:center;gap:6px}
+.save-settings-btn{padding:7px 13px;background:var(--moss);border:none;border-radius:9px;color:#e6f2e6;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:5px}
+.saved-toast{background:var(--moss-pale);border:.5px solid var(--bdr);border-radius:14px;padding:10px 13px;margin-top:10px;font-size:12px;color:#1e4a1e;display:flex;align-items:center;gap:7px}
+.toggle-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0}
+.toggle-row:not(:last-child){border-bottom:.5px solid var(--bdr)}
+.tog{width:38px;height:22px;border-radius:11px;background:var(--bdr2);position:relative;cursor:pointer;transition:background .2s;flex-shrink:0}
+.tog.on{background:var(--moss-mid)}
+.tog-k{width:18px;height:18px;border-radius:50%;background:#fff;position:absolute;top:2px;left:2px;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.tog.on .tog-k{left:18px}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="screens"></div>
+  <div id="nav-wrap"></div>
+</div>
+
+<script>
+var MONTHS=['jan','feb','mar','apr','mai','jun','jul','aug','sep','okt','nov','des'];
+var TI={salt:{sub:'Melkesyrefermentering',emoji:'🌿'},kombucha:{sub:'Fermentert te',emoji:'🍵'},kefir:{sub:'Probiotisk brus',emoji:'💧'},bake:{sub:'Baker-prosent',emoji:'🍞'}};
+
+function defBP(){return[
+  {key:'landbrød',name:'Landbrød',hyd:75,salt:2,starter:15},
+  {key:'baguette',name:'Baguette',hyd:72,salt:2,starter:12},
+  {key:'rugbrød',name:'Rugbrød',hyd:80,salt:2,starter:20},
+  {key:'focaccia',name:'Focaccia',hyd:85,salt:2.5,starter:10},
+  {key:'ciabatta',name:'Ciabatta',hyd:80,salt:2,starter:12},
+  {key:'brioche',name:'Brioche',hyd:60,salt:1.8,starter:8},
+  {key:'pita',name:'Pitabrød',hyd:65,salt:2,starter:10},
+  {key:'grovbrød',name:'Grovbrød',hyd:72,salt:2,starter:18},
+  {key:'pizza',name:'Pizzadeig',hyd:65,salt:2.5,starter:8},
+];}
+
+function getS(key,def){var r=localStorage.getItem(key);return r?JSON.parse(r):def;}
+function setS(key,val){localStorage.setItem(key,JSON.stringify(val));}
+
+var S={
+  screen:'home',
+  batches:getS('kv_batches',[]),
+  myRec:getS('kv_myrec',[]),
+  bp:getS('kv_bp',defBP()),
+  type:'salt',method:'dry',bakeM:'surdeig',showBP:false,bpKey:'landbrød',
+  ingrs:[{id:'i1',n:'',g:''}],f2i:[{id:'f1',n:'',g:''}],
+  iC:1,f2C:1,detailId:null,openF:{},openR:{},savedToast:false,
+  spct:2,stemp:22,bwater:1000,
+  kvol:3,ksugar:70,kstart:10,ktemp:24,
+  fkvol:1,fksugar:60,fkgrains:30,fktemp:22,
+  bflour:500,bhyd:75,bsalt:2,bstarter:15,bhevt:8,bhevtmp:24,bgjær:0.5,bgjært:2,f2days:2,
+};
+
+// Load saved defaults per type on startup
+(function(){
+  var saved=getS('kv_saved_salt',null);
+  if(saved){S.method=saved.method||'dry';S.spct=saved.spct||2;S.stemp=saved.stemp||22;S.bwater=saved.bwater||1000;}
+  saved=getS('kv_saved_kombucha',null);
+  if(saved){S.kvol=saved.kvol||3;S.ksugar=saved.ksugar||70;S.kstart=saved.kstart||10;S.ktemp=saved.ktemp||24;}
+  saved=getS('kv_saved_kefir',null);
+  if(saved){S.fkvol=saved.fkvol||1;S.fksugar=saved.fksugar||60;S.fkgrains=saved.fkgrains||30;S.fktemp=saved.fktemp||22;}
+  saved=getS('kv_saved_bake',null);
+  if(saved){S.bakeM=saved.bakeM||'surdeig';S.bflour=saved.bflour||500;S.bhyd=saved.bhyd||75;S.bsalt=saved.bsalt||2;S.bstarter=saved.bstarter||15;S.bhevt=saved.bhevt||8;S.bhevtmp=saved.bhevtmp||24;S.bgjær=saved.bgjær||0.5;S.bgjært=saved.bgjært||2;}
+})();
+
+function saveCurrentSettings(){
+  var t=S.type,data={};
+  if(t==='salt') data={method:S.method,spct:S.spct,stemp:S.stemp,bwater:S.bwater};
+  else if(t==='kombucha') data={kvol:S.kvol,ksugar:S.ksugar,kstart:S.kstart,ktemp:S.ktemp};
+  else if(t==='kefir') data={fkvol:S.fkvol,fksugar:S.fksugar,fkgrains:S.fkgrains,fktemp:S.fktemp};
+  else data={bakeM:S.bakeM,bflour:S.bflour,bhyd:S.bhyd,bsalt:S.bsalt,bstarter:S.bstarter,bhevt:S.bhevt,bhevtmp:S.bhevtmp,bgjær:S.bgjær,bgjært:S.bgjært};
+  setS('kv_saved_'+t,data);
+  S.savedToast=true;render();
+  setTimeout(function(){S.savedToast=false;render();},2200);
+}
+
+function saveBread(){
+  var bp=S.bp.find(function(x){return x.key===S.bpKey;});
+  if(bp){bp.hyd=S.bhyd;bp.salt=S.bsalt;bp.starter=S.bstarter;setS('kv_bp',S.bp);}
+  var el=document.querySelector('.save-bread-banner');
+  if(el){el.innerHTML='<i class="ti ti-circle-check" style="color:#1e4a1e;font-size:16px"></i><span style="font-size:12px;color:#1e4a1e">Lagret!</span>';}
+  setTimeout(function(){render();},1500);
+}
+
+function go(s){S.screen=s;S.savedToast=false;render();}
+function render(){
+  document.getElementById('screens').innerHTML=renderScreen();
+  document.getElementById('nav-wrap').innerHTML=renderNav();
+  afterRender();
+}
+function renderNav(){
+  var tabs=[{id:'home',ico:'ti-home',lbl:'Hjem'},{id:'calc',ico:'ti-calculator',lbl:'Ny batch'},{id:'log',ico:'ti-notebook',lbl:'Logg'},{id:'timer',ico:'ti-clock',lbl:'Timer'},{id:'notif',ico:'ti-bell',lbl:'Varsler'},{id:'rec',ico:'ti-bookmark',lbl:'Oppskrifter'}];
+  return '<nav class="nav">'+tabs.map(function(t){return '<button class="nb'+(S.screen===t.id?' on':'')+'" onclick="go(\''+t.id+'\')"><i class="ti '+t.ico+'" aria-hidden="true"></i><span>'+t.lbl+'</span></button>';}).join('')+'</nav>';
+}
+function renderScreen(){
+  var scr={home:rHome,calc:rCalc,log:rLog,timer:rTimer,notif:rNotif,rec:rRec,detail:rDetail};
+  return '<div class="scr on">'+(scr[S.screen]||rHome)()+'</div>';
+}
+
+function logoSVG(sz){
+  var s=sz,cx=s/2,cy=s/2,r=s*.36;
+  return '<div style="width:'+s+'px;height:'+s+'px;background:#263d26;border-radius:'+(s*.28)+'px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="'+s+'" height="'+s+'" viewBox="0 0 '+s+' '+s+'"><line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+r*.88)+'" y2="'+(cy-r*.7)+'" stroke="#5a9a5a" stroke-width="'+(s*.02)+'" stroke-linecap="round"/><line x1="'+cx+'" y1="'+cy+'" x2="'+(cx-r*.9)+'" y2="'+(cy-r*.5)+'" stroke="#5a9a5a" stroke-width="'+(s*.02)+'" stroke-linecap="round"/><line x1="'+cx+'" y1="'+cy+'" x2="'+(cx-r*.8)+'" y2="'+(cy+r*.75)+'" stroke="#5a9a5a" stroke-width="'+(s*.02)+'" stroke-linecap="round"/><line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+r*.6)+'" y2="'+(cy+r*.92)+'" stroke="#5a9a5a" stroke-width="'+(s*.02)+'" stroke-linecap="round"/><circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="#3d6b3d"/><ellipse cx="'+(cx-r*.08)+'" cy="'+(cy-r*.06)+'" rx="'+(r*.38)+'" ry="'+(r*.3)+'" fill="#5a9a5a"/><circle cx="'+(cx+r*.3)+'" cy="'+(cy+r*.28)+'" r="'+(r*.14)+'" fill="#4a7a4a"/><circle cx="'+(cx-r*.9)+'" cy="'+(cy-r*.5)+'" r="'+(r*.17)+'" fill="#5a9a5a"/><circle cx="'+(cx-r*.8)+'" cy="'+(cy+r*.75)+'" r="'+(r*.19)+'" fill="#5a9a5a"/><circle cx="'+(cx+r*.88)+'" cy="'+(cy-r*.7)+'" r="'+(r*.14)+'" fill="#5a9a5a"/><circle cx="'+(cx+r*.6)+'" cy="'+(cy+r*.92)+'" r="'+(r*.14)+'" fill="#5a9a5a"/></svg></div>';
+}
+
+function prog(b){return Math.min(99,Math.max(1,Math.round((Date.now()-b.startedAt)/b.durationMs*100)));}
+function fmtD(d){return d.getDate()+'. '+MONTHS[d.getMonth()];}
+
+function rHome(){
+  var active=S.batches.filter(function(b){return !b.deleted;});
+  var h='<div class="hdr"><div style="display:flex;align-items:center;gap:11px;margin-bottom:12px">'+logoSVG(42)+'<div><div style="font-size:17px;font-family:\'Lora\',serif;color:#e6f2e6">Kultiv</div><div style="font-size:11.5px;color:#7aaa7a">'+(active.length?active.length+' aktiv'+(active.length>1?'e':'')+' batch':'Start din første batch')+'</div></div></div><h1>God morgen,<br><em>fermenter!</em></h1></div><div class="body">';
+  if(!active.length){
+    h+='<div class="empty-st"><div style="font-size:48px;margin-bottom:14px">🌿</div><div style="font-size:19px;font-family:\'Lora\',serif;color:var(--text2);margin-bottom:8px">Ingen aktive batch</div><p style="font-size:13px;color:var(--text3);line-height:1.6;margin-bottom:20px">Trykk "Ny batch" for å starte din første fermentering.</p></div>';
+  } else {
+    h+='<div class="lbl">Pågår nå</div>';
+    active.forEach(function(b){
+      var pct=prog(b),done=new Date(b.startedAt+b.durationMs);
+      h+='<div class="card clickable" onclick="showDetail(\''+b.id+'\')">';
+      h+='<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:3px"><div><div class="bn">'+b.name+'</div><div class="bs">'+b.sub+'</div></div><span class="bdg ba">Aktiv</span></div>';
+      h+='<div class="progbar"><div class="progfill" style="width:'+pct+'%"></div></div>';
+      h+='<div class="meta"><span>🌡 '+b.tempC+'°C</span><span>⏱ '+pct+'% ferdig</span><span>📅 Klar '+fmtD(done)+'</span></div></div>';
+    });
+  }
+  h+='<button class="btn" style="margin-top:'+(active.length?'4':'0')+'px" onclick="go(\'calc\')"><i class="ti ti-plus" aria-hidden="true"></i> Ny batch</button></div>';
+  return h;
+}
+
+function showDetail(id){S.detailId=id;S.screen='detail';render();}
+
+function rDetail(){
+  var b=S.batches.find(function(x){return x.id===S.detailId;});
+  if(!b)return rHome();
+  var pct=prog(b),done=new Date(b.startedAt+b.durationMs),half=new Date(b.startedAt+b.durationMs*.45);
+  var logs=(b.log||[]).map(function(e){
+    var d=new Date(e.date);
+    return '<div class="tli"><div class="tld"></div><div style="flex:1"><div class="tlt">'+d.getDate()+'. '+MONTHS[d.getMonth()]+'</div><div class="tln">'+e.note+'</div>'+(e.tempC?'<span class="tc2"><i class="ti ti-temperature" aria-hidden="true"></i>'+e.tempC+'°C</span>':'')+'</div></div>';
+  }).join('');
+  return '<div class="hdr"><button class="back-btn" onclick="go(\'home\')"><i class="ti ti-arrow-left" aria-hidden="true"></i> Tilbake</button><h2>'+b.name+'</h2><p>'+b.sub+'</p></div>'
+    +'<div class="body" style="padding-bottom:30px">'
+    +'<div class="card"><div style="display:flex;align-items:baseline;gap:6px;margin-bottom:4px"><span style="font-size:28px;font-family:\'Lora\',serif;color:var(--moss)">'+pct+'%</span><span style="font-size:12px;color:var(--text3)">fullført</span></div><div class="progbar"><div class="progfill" style="width:'+pct+'%"></div></div><div class="rr"><span class="rk">Halvveis</span><span class="rv">'+fmtD(half)+'</span></div><div class="rr"><span class="rk">Forventet ferdig</span><span class="rv">'+fmtD(done)+'</span></div></div>'
+    +'<div class="lbl" style="margin-top:4px">Forleng fermentering</div><div class="frow"><input class="fi" type="number" id="ext" value="2" min="1" style="flex:1"><div class="fiu">dager</div></div>'
+    +'<button class="btn-ghost" onclick="extBatch(\''+b.id+'\')"><i class="ti ti-clock-plus" aria-hidden="true"></i> Forleng</button>'
+    +'<div class="divider"></div><div class="lbl">Logg</div>'
+    +'<div style="display:flex;gap:6px;margin-bottom:12px"><input class="ni" id="ln" placeholder="Legg til notat..."><input class="ni" id="lt" placeholder="°C" type="number" style="width:60px"><button class="ns" onclick="addLog(\''+b.id+'\')"><i class="ti ti-send" aria-hidden="true"></i></button></div>'
+    +'<div class="tl">'+(logs||'<p style="font-size:12px;color:var(--text3);text-align:center;padding:10px 0">Ingen logginnlegg ennå</p>')+'</div>'
+    +'<div class="divider"></div><button class="btn-danger" onclick="delBatch(\''+b.id+'\')"><i class="ti ti-trash" aria-hidden="true"></i> Slett batch</button>'
+    +'</div>';
+}
+
+function extBatch(id){
+  var d=parseFloat((document.getElementById('ext')||{}).value)||2;
+  var b=S.batches.find(function(x){return x.id===id;});
+  if(b){b.durationMs+=d*86400000;setS('kv_batches',S.batches);}
+  render();
+}
+function addLog(id){
+  var note=((document.getElementById('ln')||{}).value||'').trim();
+  var tempC=(document.getElementById('lt')||{}).value;
+  if(!note)return;
+  var b=S.batches.find(function(x){return x.id===id;});if(!b)return;
+  b.log=b.log||[];
+  b.log.unshift({date:new Date().toISOString(),note:note,tempC:tempC?parseFloat(tempC):undefined});
+  setS('kv_batches',S.batches);render();
+}
+function delBatch(id){
+  if(!confirm('Slette denne batchen?'))return;
+  var b=S.batches.find(function(x){return x.id===id;});
+  if(b){b.deleted=true;setS('kv_batches',S.batches);}
+  go('home');
+}
+
+function rCalc(){
+  var t=S.type,res=doCalc();
+  var h='<div class="hdr"><h2>Ny batch</h2><p>'+TI[t].sub+'</p></div><div class="body" style="padding-bottom:30px">';
+  h+='<div class="tg">'+['salt','kombucha','kefir','bake'].map(function(k){return '<div class="tc'+(t===k?' on':'')+'" onclick="selType(\''+k+'\')"><div class="tc-ico">'+TI[k].emoji+'</div><div class="tc-n">'+{salt:'Grønnsaker',kombucha:'Kombucha',kefir:'Vannkefir',bake:'Baking'}[k]+'</div><div class="tc-d">'+TI[k].sub+'</div></div>';}).join('')+'</div>';
+  h+='<div class="fl">Navn på batch</div><input class="fi" id="bname" placeholder="Gi batchen et navn..." style="margin-bottom:12px">';
+  if(t==='salt'){h+='<div class="fl">Saltemetode</div><div class="seg"><button class="sb'+(S.method==='dry'?' on':'')+'" onclick="setM(\'dry\')">Tørrsalting</button><button class="sb'+(S.method==='brine'?' on':'')+'" onclick="setM(\'brine\')">Lakesalting</button></div>';}
+  var iLbl={salt:'Grønnsaker',kombucha:'Te og tilsats',kefir:'Tilsats og smak',bake:'Mel-sammensetning'};
+  var iPh={salt:'f.eks. Hodekål',kombucha:'f.eks. Svart te',kefir:'f.eks. Frukt',bake:'f.eks. Hvetemel'};
+  h+='<div class="fl">'+iLbl[t]+'</div>';
+  S.ingrs.forEach(function(i){h+='<div class="ir"><input class="fi" style="flex:2" placeholder="'+iPh[t]+'" value="'+i.n+'" oninput="upI(\''+i.id+'\',\'n\',this.value)"><input class="fi" style="flex:1;margin-left:6px" type="number" placeholder="gram" value="'+i.g+'" oninput="upI(\''+i.id+'\',\'g\',this.value)"><button class="rm" onclick="rmI(\''+i.id+'\')">×</button></div>';});
+  h+='<button class="add-i" onclick="addI()"><i class="ti ti-plus" aria-hidden="true"></i> Legg til ingrediens</button>';
+  var tot=S.ingrs.reduce(function(s,i){return s+(parseFloat(i.g)||0);},0);
+  if(tot>0)h+='<div class="tot"><span style="font-size:12px;color:var(--moss)">⚖ Totalvekt</span><span style="font-size:14px;font-weight:500;color:var(--moss)">'+tot+' g</span></div>';
+  if(t==='salt'){
+    if(S.method==='brine')h+='<div class="fl">Vann til lake</div><div class="frow"><input class="fi" type="number" id="tf-bwater" value="'+S.bwater+'" oninput="sv(\'bwater\',this.value)"><div class="fiu">ml</div></div>';
+    h+=sl('Saltprosent','spct',0.3,8,0.1,S.spct,'%');
+    h+=sl('Temperatur','stemp',8,35,1,S.stemp,'°C');
+  } else if(t==='kombucha'){
+    h+='<div class="fl">Total volum</div><div class="frow"><input class="fi" type="number" id="tf-kvol" value="'+S.kvol+'" oninput="sv(\'kvol\',this.value)"><div class="fiu">L</div></div>';
+    h+=sl('Sukker','ksugar',10,180,5,S.ksugar,' g/L');
+    h+=sl('Startkultur','kstart',2,30,1,S.kstart,'%');
+    h+=sl('Temperatur','ktemp',14,36,1,S.ktemp,'°C');
+  } else if(t==='kefir'){
+    h+='<div class="fl">Vann</div><div class="frow"><input class="fi" type="number" id="tf-fkvol" value="'+S.fkvol+'" oninput="sv(\'fkvol\',this.value)"><div class="fiu">L</div></div>';
+    h+=sl('Sukker','fksugar',5,130,5,S.fksugar,' g/L');
+    h+=sl('Kefirkorn','fkgrains',5,90,5,S.fkgrains,' g/L');
+    h+=sl('Temperatur','fktemp',14,34,1,S.fktemp,'°C');
+  } else {
+    h+='<div class="fl">Total mel</div><div class="frow"><input class="fi" type="number" id="tf-bflour" value="'+S.bflour+'" oninput="sv(\'bflour\',this.value)"><div class="fiu">gram</div></div>';
+    h+='<button class="bread-toggle'+(S.showBP?' active':'')+'" onclick="S.showBP=!S.showBP;render()">'+(S.showBP?'✕ Skjul brødtype':'🍞 Velg brødtype')+'</button>';
+    if(S.showBP){
+      h+='<div class="bread-chips">'+S.bp.map(function(bp){return '<div class="bread-chip'+(bp.key===S.bpKey?' on':'')+'" onclick="loadBread(\''+bp.key+'\')">'+bp.name+'</div>';}).join('')+'</div>';
+      var cbp=S.bp.find(function(x){return x.key===S.bpKey;});
+      if(cbp&&(Math.abs(S.bhyd-cbp.hyd)>.5||Math.abs(S.bsalt-cbp.salt)>.1)){
+        h+='<div class="save-bread-banner"><span style="flex:1;font-size:12px;color:var(--warm)">Lagre endringer til <strong>'+cbp.name+'</strong>?</span><button style="padding:6px 12px;background:var(--warm);border:none;border-radius:9px;color:#fff;font-family:\'DM Sans\',sans-serif;font-size:12px;font-weight:500;cursor:pointer" onclick="saveBread()">Lagre</button></div>';
+      }
+    }
+    h+='<div class="fl">Hevemetode</div><div class="seg"><button class="sb'+(S.bakeM==='surdeig'?' on':'')+'" onclick="S.bakeM=\'surdeig\';render()">Surdeig</button><button class="sb'+(S.bakeM==='tørrgjær'?' on':'')+'" onclick="S.bakeM=\'tørrgjær\';render()">Tørrgjær</button></div>';
+    if(S.bakeM==='surdeig'){
+      h+=sl('Starter (% av mel)','bstarter',2,30,1,S.bstarter,'%');
+      h+=sl('Hevetid','bhevt',2,24,0.5,S.bhevt,' t');
+      h+=sl('Heve-temperatur','bhevtmp',16,32,1,S.bhevtmp,'°C');
+      if(res.inoc){h+='<div class="inoc-box"><div style="font-size:12px;font-weight:500;color:var(--moss);margin-bottom:5px">🧪 Anbefalt inokulasjon</div><div style="font-size:22px;font-family:\'Lora\',serif;color:var(--moss);margin-bottom:3px">'+res.inoc.toFixed(1)+'% starter</div><div style="font-size:12px;color:var(--text2)">'+(res.inoc>15?'Høy – rask heving':res.inoc>8?'Moderat – balansert':'Lav – kompleks syre')+' · '+S.bhevt+'t ved '+S.bhevtmp+'°C</div></div>';}
+    } else {
+      h+=sl('Tørrgjær (% av mel)','bgjær',0.1,2,0.1,S.bgjær,'%');
+      h+=sl('Hevetid','bgjært',0.5,12,0.5,S.bgjært,' t');
+    }
+    h+=sl('Hydrasjon (vann % av mel)','bhyd',50,95,1,S.bhyd,'%');
+    h+=sl('Salt (% av mel)','bsalt',0.5,4,0.1,S.bsalt,'%');
+    var bpR=S.ingrs.filter(function(i){return i.n&&parseFloat(i.g);}).map(function(i){return [i.n,(parseFloat(i.g)/S.bflour*100).toFixed(1)+'%',i.g+' g'];});
+    if(bpR.length){h+='<div class="fl" style="margin-top:4px">Baker-prosent</div><div class="rs">'+bpR.map(function(r){return '<div class="rr"><span class="rk">'+r[0]+'</span><span style="font-size:11px;color:var(--text3)">'+r[1]+'</span><span class="rv">'+r[2]+'</span></div>';}).join('')+'</div>';}
+  }
+  if(t==='kombucha'||t==='kefir'){
+    h+='<div class="f2-box"><div style="font-size:12px;font-weight:500;color:var(--warm);margin-bottom:8px">✨ F2 – Andregangsfermentering</div><div class="fl" style="color:var(--warm)">Smakstilsetninger</div>';
+    S.f2i.forEach(function(i){h+='<div class="ir"><input class="fi" style="flex:2;border-color:var(--wbdr)" placeholder="f.eks. Ingefær, bringebær" value="'+i.n+'" oninput="upF2(\''+i.id+'\',\'n\',this.value)"><input class="fi" style="flex:1;margin-left:6px;border-color:var(--wbdr)" type="number" placeholder="gram" value="'+i.g+'" oninput="upF2(\''+i.id+'\',\'g\',this.value)"><button class="rm" onclick="rmF2(\''+i.id+'\')">×</button></div>';});
+    h+='<button class="add-i" style="border-color:var(--wbdr);color:var(--warm)" onclick="addF2()"><i class="ti ti-plus" aria-hidden="true"></i> Legg til ingrediens</button>';
+    h+=sl('Flasketid','f2days',0.5,7,0.5,S.f2days,' dager');
+    h+='<div style="font-size:12px;color:var(--warm-mid);line-height:1.5">30–50 ml juice per 500 ml – flaske tett ved romtemperatur.</div></div>';
+  }
+  res.alerts.forEach(function(a){h+=alHtml(a);});
+  if(res.rows.length){h+='<div class="rs">'+res.rows.map(function(r){return '<div class="rr"><span class="rk">'+r[0]+'</span><span class="rv">'+r[1]+'</span></div>';}).join('')+'</div>';}
+  h+='<div class="divider"></div>';
+  h+='<div class="fl">Notater</div><textarea class="fi" id="c-notes" rows="3" placeholder="Tips, observasjoner..." style="margin-bottom:12px"></textarea>';
+  if(S.savedToast){
+    h+='<div class="saved-toast"><i class="ti ti-circle-check" aria-hidden="true"></i> Innstillinger lagret – brukes neste gang</div>';
+  } else {
+    h+='<div class="save-settings-row"><span class="save-settings-lbl"><i class="ti ti-bookmark" aria-hidden="true"></i> Lagre innstillinger som standard?</span><button class="save-settings-btn" onclick="saveCurrentSettings()"><i class="ti ti-device-floppy" aria-hidden="true"></i> Lagre</button></div>';
+  }
+  h+='<button class="btn" style="margin-top:10px" onclick="startBatch()"><i class="ti ti-player-play" aria-hidden="true"></i> Start fermentering</button></div>';
+  return h;
+}
+
+function selType(t){S.type=t;S.ingrs=[{id:'i1',n:'',g:''}];S.f2i=[{id:'f1',n:'',g:''}];S.showBP=false;S.savedToast=false;render();}
+function setM(m){S.method=m;render();}
+function sv(k,v){S[k]=parseFloat(v)||0;}
+function addI(){S.iC++;S.ingrs.push({id:'i'+S.iC,n:'',g:''});render();}
+function rmI(id){S.ingrs=S.ingrs.filter(function(i){return i.id!==id;});render();}
+function upI(id,f,v){var i=S.ingrs.find(function(x){return x.id===id;});if(i)i[f]=v;}
+function addF2(){S.f2C++;S.f2i.push({id:'f'+S.f2C,n:'',g:''});render();}
+function rmF2(id){S.f2i=S.f2i.filter(function(i){return i.id!==id;});render();}
+function upF2(id,f,v){var i=S.f2i.find(function(x){return x.id===id;});if(i)i[f]=v;}
+function loadBread(k){var bp=S.bp.find(function(x){return x.key===k;});if(!bp)return;S.bpKey=k;S.bhyd=bp.hyd;S.bsalt=bp.salt;S.bstarter=bp.starter;render();}
+
+function sl(label,id,mn,mx,st,val,unit){
+  var dec=st<1?1:0,pct=((val-mn)/(mx-mn))*100;
+  return '<div class="sw" data-id="'+id+'" data-mn="'+mn+'" data-mx="'+mx+'" data-st="'+st+'" data-unit="'+unit+'" data-dec="'+dec+'"><div class="st"><label>'+label+'</label><span class="pll" id="pv-'+id+'">'+val.toFixed(dec)+unit+'</span></div><div class="slider-track" id="st-'+id+'"><div class="slider-rail"></div><div class="slider-fill" id="sf-'+id+'" style="width:'+pct+'%"></div><div class="slider-thumb" id="sth-'+id+'" style="left:'+pct+'%"></div></div></div>';
+}
+function attachSliders(){
+  document.querySelectorAll('[data-id]').forEach(function(w){
+    var id=w.dataset.id,mn=+w.dataset.mn,mx=+w.dataset.mx,st=+w.dataset.st,unit=w.dataset.unit,dec=+w.dataset.dec;
+    var track=document.getElementById('st-'+id);if(!track)return;
+    function setV(x){
+      var rect=track.getBoundingClientRect();
+      var ratio=Math.max(0,Math.min(1,(x-rect.left)/rect.width));
+      var v=parseFloat(Math.max(mn,Math.min(mx,Math.round((mn+ratio*(mx-mn))/st)*st)).toFixed(dec));
+      S[id]=v;
+      var pct=((v-mn)/(mx-mn))*100;
+      var sf=document.getElementById('sf-'+id),sth=document.getElementById('sth-'+id),pv=document.getElementById('pv-'+id);
+      if(sf)sf.style.width=pct+'%';if(sth)sth.style.left=pct+'%';if(pv)pv.textContent=v.toFixed(dec)+unit;
+    }
+    track.addEventListener('mousedown',function(e){setV(e.clientX);function mm(e){setV(e.clientX);}function mu(){document.removeEventListener('mousemove',mm);document.removeEventListener('mouseup',mu);}document.addEventListener('mousemove',mm);document.addEventListener('mouseup',mu);});
+    track.addEventListener('touchstart',function(e){e.preventDefault();setV(e.touches[0].clientX);function tm(e){e.preventDefault();setV(e.touches[0].clientX);}function tu(){track.removeEventListener('touchmove',tm);track.removeEventListener('touchend',tu);}track.addEventListener('touchmove',tm,{passive:false});track.addEventListener('touchend',tu);},{passive:false});
+  });
+}
+
+function doCalc(){
+  var t=S.type,alerts=[],rows=[],inoc;
+  var tot=S.ingrs.reduce(function(s,i){return s+(parseFloat(i.g)||0);},0);
+  if(t==='salt'){
+    var veg=tot||500,pct=S.spct,tmp=S.stemp;
+    if(S.method==='dry'){
+      var salt=veg*pct/100;
+      if(pct<1.5)alerts.push({t:'d',h:'For lite salt',m:'Under 1.5% beskytter ikke mot listeria og E. coli.'});
+      else if(pct<2)alerts.push({t:'w',h:'Lavt saltinnhold',m:'1.5–2% fungerer, men gir kortere holdbarhet.'});
+      else if(pct>6)alerts.push({t:'d',h:'For mye salt',m:'Over 6% stopper gjæringen – dette er sylting.'});
+      else if(pct>4)alerts.push({t:'w',h:'Høyt saltinnhold',m:'Over 4% hemmer gjæringen.'});
+      else alerts.push({t:'o',h:'God saltkonsentrasjon',m:'2–4% er optimalt for melkesyrefermentering.'});
+      var base=tmp>=28?4:tmp>=24?7:tmp>=20?10:tmp>=16?14:20;
+      rows=[['Grønnsaker',veg+' g'],['Salt',salt.toFixed(1)+' g'],['Metode','Tørrsalting'],['Ferdig om ca.',(base-2)+'–'+(base+2)+' dager'],['Halvveis','dag '+Math.round(base*.4)]];
+    } else {
+      var water=S.bwater,saltB=water*pct/100;
+      if(pct<1.5)alerts.push({t:'d',h:'For lite salt i lake',m:'Under 1.5% er ikke trygt.'});
+      else if(pct<2)alerts.push({t:'w',h:'Lavt saltinnhold',m:'Bruk raskt og oppbevar kaldt.'});
+      else if(pct>10)alerts.push({t:'d',h:'For sterk lake',m:'Over 10% – ingen fermentering.'});
+      else if(pct>6)alerts.push({t:'w',h:'Sterk lake',m:'Over 6% hemmer gjæringen kraftig.'});
+      else alerts.push({t:'o',h:'God lakekonsentrasjon',m:'2–6% er trygt og effektivt.'});
+      var base2=tmp>=28?5:tmp>=24?9:tmp>=20?13:18;
+      rows=[['Grønnsaker',veg+' g'],['Vann',water+' ml'],['Salt til lake',saltB.toFixed(1)+' g'],['Metode','Lakesalting'],['Ferdig om ca.',(base2-2)+'–'+(base2+2)+' dager'],['Halvveis','dag '+Math.round(base2*.4)]];
+    }
+  } else if(t==='kombucha'){
+    var vol=S.kvol,sug=S.ksugar,stp=S.kstart,tmp=S.ktemp;
+    var stL=vol*stp/100,teaL=vol-stL,sugG=sug*vol;
+    if(sug<40)alerts.push({t:'d',h:'For lite sukker',m:'Under 40 g/L stopper SCOBY opp.'});
+    else if(sug<50)alerts.push({t:'w',h:'Lite sukker',m:'Anbefalt 60–90 g/L.'});
+    else if(sug>130)alerts.push({t:'d',h:'For mye sukker',m:'Over 130 g/L hemmer gjæringen alvorlig.'});
+    else if(sug>110)alerts.push({t:'w',h:'Høyt sukkerinnhold',m:'Over 110 g/L kan stresse SCOBY.'});
+    else if(stp<7)alerts.push({t:'w',h:'Lav startkultur',m:'Under 7% øker risiko for uønskede mikrober.'});
+    else if(tmp>30)alerts.push({t:'w',h:'Høy temperatur',m:'Over 30°C gir eddikaktig smak.'});
+    else alerts.push({t:'o',h:'Gode parametere',m:'Klar for fermentert te.'});
+    var days=tmp>=28?6:tmp>=24?10:14;
+    rows=[['Te-volum',teaL.toFixed(2)+' L'],['Startkultur',stL.toFixed(2)+' L'],['Sukker totalt',Math.round(sugG)+' g'],['Teposer',Math.round(teaL*4)+' stk'],['F1 ferdig om ca.',(days-1)+'–'+(days+2)+' dager'],['Halvveis','dag '+Math.round(days*.5)]];
+  } else if(t==='kefir'){
+    var vol=S.fkvol,sug=S.fksugar,gr=S.fkgrains,tmp=S.fktemp;
+    if(sug<20)alerts.push({t:'d',h:'For lite sukker',m:'Under 20 g/L svekker kornene.'});
+    else if(sug<35)alerts.push({t:'w',h:'Lite sukker',m:'Anbefalt 50–80 g/L.'});
+    else if(sug>120)alerts.push({t:'d',h:'For mye sukker',m:'Over 120 g/L skader kornene.'});
+    else if(sug>95)alerts.push({t:'w',h:'Høyt sukkerinnhold',m:'Over 95 g/L kan gi mye alkohol.'});
+    else if(tmp>28)alerts.push({t:'w',h:'Høy temperatur',m:'Over 28°C forstyrrer kornenes balanse.'});
+    else alerts.push({t:'o',h:'Gode parametere',m:'Klar for probiotisk brus.'});
+    var hrs=tmp>=27?18:tmp>=24?24:tmp>=20?36:48;
+    rows=[['Vann',vol.toFixed(1)+' L'],['Sukker',Math.round(sug*vol)+' g'],['Kefirkorn',Math.round(gr*vol)+' g'],['F1 ferdig om ca.',hrs+' timer'],['Halvveis',Math.round(hrs/2)+' timer']];
+  } else {
+    var flour=S.bflour,hyd=S.bhyd,sp=S.bsalt,water=flour*hyd/100,salt=flour*sp/100;
+    if(sp<1.4)alerts.push({t:'d',h:'For lite salt',m:'Under 1.4% gir dårlig glutenstruktur.'});
+    else if(sp<1.8)alerts.push({t:'w',h:'Lavt saltinnhold',m:'1.4–1.8% gir flat smak.'});
+    else if(sp>3.5)alerts.push({t:'d',h:'For mye salt',m:'Over 3.5% – brødet hever knapt.'});
+    else if(sp>2.8)alerts.push({t:'w',h:'Høyt saltinnhold',m:'Over 2.8% hemmer gjæringen.'});
+    else if(hyd>88)alerts.push({t:'w',h:'Svært høy hydrasjon',m:'Over 88% krever erfaring.'});
+    else alerts.push({t:'o',h:'Gode parametere',m:'Klar for baking.'});
+    var total=flour+water+salt;
+    rows=[['Mel',Math.round(flour)+' g'],['Vann',Math.round(water)+' g'],['Salt',salt.toFixed(1)+' g']];
+    if(S.bakeM==='surdeig'){
+      inoc=Math.max(2,Math.min(25,100/(S.bhevt*Math.pow(1.08,S.bhevtmp-20))));
+      var inocG=flour*inoc/100;total+=inocG;
+      rows.push(['Surdeigsstarter',inocG.toFixed(0)+' g'],['Inokulasjon',inoc.toFixed(1)+'%'],['Total deig',Math.round(total)+' g']);
+    } else {
+      var gjG=flour*S.bgjær/100;total+=gjG;
+      rows.push(['Tørrgjær',gjG.toFixed(1)+' g'],['Hevetid',S.bgjært+'t'],['Total deig',Math.round(total)+' g']);
+    }
+  }
+  return {alerts:alerts,rows:rows,inoc:inoc};
+}
+function alHtml(a){
+  var cl=a.t==='d'?'al-d':a.t==='w'?'al-w':'al-o';
+  var ico=a.t==='d'?'ti-alert-triangle':a.t==='w'?'ti-alert-circle':'ti-circle-check';
+  return '<div class="al '+cl+'"><i class="ti '+ico+'" aria-hidden="true"></i><div><strong>'+a.h+'</strong> – '+a.m+'</div></div>';
+}
+function startBatch(){
+  var name=((document.getElementById('bname')||{}).value||'').trim();
+  if(!name){alert('Gi batchen et navn!');return;}
+  var t=S.type,tempC={salt:S.stemp,kombucha:S.ktemp,kefir:S.fktemp,bake:S.bhevtmp}[t];
+  var dur={
+    salt:function(){var tmp=S.stemp;return (tmp>=28?4:tmp>=24?7:tmp>=20?10:tmp>=16?14:20)*86400000;},
+    kombucha:function(){var tmp=S.ktemp;return (tmp>=28?6:tmp>=24?10:14)*86400000;},
+    kefir:function(){var tmp=S.fktemp;return (tmp>=27?18:tmp>=24?24:tmp>=20?36:48)*3600000;},
+    bake:function(){return (S.bhevt+2)*3600000;}
+  }[t]();
+  S.batches.unshift({id:'b'+Date.now(),name:name,type:t,sub:TI[t].sub,tempC:tempC,startedAt:Date.now(),durationMs:dur,log:[],deleted:false});
+  setS('kv_batches',S.batches);go('home');
+}
+
+function rLog(){
+  var active=S.batches.filter(function(b){return !b.deleted;});
+  var h='<div class="hdr"><h2>Logg</h2><p>Følg batchene dine</p></div><div class="body" style="padding-bottom:30px">';
+  if(!active.length){h+='<div class="empty-st"><div style="font-size:38px;margin-bottom:12px">📓</div><div>Ingen batch ennå – start en fra kalkulatoren.</div></div>';}
+  else active.forEach(function(b){
+    var log=(b.log||[]).slice(0,3).map(function(e){
+      var d=new Date(e.date);
+      return '<div class="tli"><div class="tld"></div><div style="flex:1"><div class="tlt">'+d.getDate()+'. '+MONTHS[d.getMonth()]+'</div><div class="tln">'+e.note+'</div>'+(e.tempC?'<span class="tc2"><i class="ti ti-temperature" aria-hidden="true"></i>'+e.tempC+'°C</span>':'')+'</div></div>';
+    }).join('');
+    h+='<div class="lb"><div class="lbt"><div><div class="bn">'+b.name+'</div><div class="bs" style="margin-top:2px">'+b.sub+'</div></div><span class="bdg ba">Aktiv</span></div><div class="tl">'+(log||'<p style="font-size:12px;color:var(--text3)">Ingen logginnlegg ennå</p>')+'</div><div class="anr"><input class="ni" id="ln-'+b.id+'" placeholder="Notat..."><input class="ni" id="lt-'+b.id+'" placeholder="°C" type="number" style="width:56px"><button class="ns" onclick="qLog(\''+b.id+'\')"><i class="ti ti-send" aria-hidden="true"></i></button></div></div>';
+  });
+  return h+'</div>';
+}
+function qLog(id){
+  var note=((document.getElementById('ln-'+id)||{}).value||'').trim();
+  var tempC=(document.getElementById('lt-'+id)||{}).value;
+  if(!note)return;
+  var b=S.batches.find(function(x){return x.id===id;});if(!b)return;
+  b.log=b.log||[];b.log.unshift({date:new Date().toISOString(),note:note,tempC:tempC?parseFloat(tempC):undefined});
+  setS('kv_batches',S.batches);render();
+}
+
+function rTimer(){
+  var active=S.batches.filter(function(b){return !b.deleted;});
+  var h='<div class="hdr" style="padding-bottom:30px"><h2>Timer</h2><p>Fremdrift og milepæler</p></div><div style="padding:0 14px 30px">';
+  if(!active.length){h+='<div class="empty-st" style="padding:40px 0"><div style="font-size:38px;margin-bottom:12px">⏱</div><div>Ingen aktive batch</div></div>';}
+  else active.forEach(function(b){
+    var pct=prog(b),now=Date.now();
+    var halfTs=b.startedAt+b.durationMs*.45,doneTs=b.startedAt+b.durationMs;
+    var halfD=new Date(halfTs),doneD=new Date(doneTs);
+    var halfP=now>halfTs,doneP=now>doneTs;
+    var r=52,cx=62,cy=62,circ=2*Math.PI*r,off=circ-pct/100*circ;
+    var dayN=Math.max(1,Math.floor((now-b.startedAt)/86400000));
+    h+='<div class="tcard"><div class="bn" style="margin-bottom:2px">'+b.name+'</div><div class="bs" style="margin-bottom:14px">'+b.sub+' · '+b.tempC+'°C</div>';
+    h+='<div style="display:flex;justify-content:center;margin-bottom:14px"><svg width="124" height="124" viewBox="0 0 124 124"><circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="#dde8dd" stroke-width="7"/><circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="#3d6b3d" stroke-width="7" stroke-dasharray="'+circ.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'" stroke-linecap="round" transform="rotate(-90 '+cx+' '+cy+')"/><text x="'+cx+'" y="'+(cy-5)+'" text-anchor="middle" font-family="Lora,serif" font-size="23" fill="#263d26">'+pct+'%</text><text x="'+cx+'" y="'+(cy+13)+'" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10.5" fill="#85998a">dag '+dayN+'</text></svg></div>';
+    h+='<div class="mss"><div class="ms p"><div class="msd g"></div><span class="msl">Oppstart</span><span class="mst">'+fmtD(new Date(b.startedAt))+'</span></div><div class="ms'+(halfP?' p':'')+'"><div class="msd '+(halfP?'g':'a')+'"></div><span class="msl">Halvveis – smaktest</span><span class="mst">'+fmtD(halfD)+'</span></div><div class="ms'+(doneP?' p':'')+'"><div class="msd'+(doneP?' g':'')+'"></div><span class="msl" style="'+(doneP?'':'color:var(--text3)')+'">Forventet ferdig</span><span class="mst">'+fmtD(doneD)+'</span></div></div>';
+    h+='<div class="tmp-row"><i class="ti ti-temperature" aria-hidden="true"></i><div><div style="font-size:13px;color:var(--warm);font-weight:500">'+b.tempC+'°C · '+(b.tempC>=26?'rask':b.tempC<=18?'langsom':'normal')+' hastighet</div><div style="font-size:11px;color:#8a6218;margin-top:1px">+1°C ≈ 8% raskere · 18°C gir mer kompleks smak</div></div></div></div>';
+  });
+  return h+'</div>';
+}
+
+var NTOG=[{l:'Halvveis-påminnelse',s:'Smaktest anbefalt',on:true},{l:'Ferdig-varsel',s:'Estimert ferdig dato',on:true},{l:'F2 – klar for flasking',s:'Vannkefir og kombucha',on:true},{l:'Temperaturvarsel',s:'Utenfor anbefalt område',on:false},{l:'Daglig påminnelse',s:'Sjekk og noter batch',on:false}];
+function rNotif(){
+  var rows=NTOG.map(function(s,i){return '<div class="toggle-row"><div><div style="font-size:13px;color:var(--text)">'+s.l+'</div><div style="font-size:11px;color:var(--text3);margin-top:1px">'+s.s+'</div></div><div class="tog'+(s.on?' on':'')+'" onclick="NTOG['+i+'].on=!NTOG['+i+'].on;this.classList.toggle(\'on\')"><div class="tog-k"></div></div></div>';}).join('');
+  return '<div class="hdr"><h2>Varsler</h2><p>Påminnelser for batchene dine</p></div><div class="body"><div class="lbl">Innstillinger</div><div class="card" style="cursor:default">'+rows+'</div><div class="card" style="background:var(--moss-pale);cursor:default;margin-top:8px"><div style="font-size:12px;color:var(--text2);line-height:1.6">ℹ️ I den ferdige appen sender disse push-notifikasjoner til telefonen din.</div></div></div>';
+}
+
+var LIB=[
+  {id:'r1',cat:'grønnsaker',n:'Klassisk surkål',s:'Melkesyrefermentering · 7–14 dager',tags:['2% salt','Tørrsalting'],d:'En tidløs nordisk klassiker.',ing:['1 kg hodekål','20 g havsalt (2%)','1 ts karvefrø'],m:'Riv kålen fint. Bland med salt og massér 10–15 min. Pakk i glass med vekt. 7–14 dager ved 18–22°C.'},
+  {id:'r2',cat:'grønnsaker',n:'Kimchi tradisjonell',s:'Melkesyrefermentering · 3–7 dager',tags:['2% lake','Lakesalting'],d:'Koreansk klassiker med dybde og hete.',ing:['1 kg kinakål','20 g salt','30 g gochugaru','15 g fiskesaus','10 g hvitløk','5 g ingefær'],m:'Salt kålen i 2% lake 4–6 t. Lag krydderblanding. Bland, pakk i glass. 1–2 dager romtemp, deretter kjøl.'},
+  {id:'r3',cat:'grønnsaker',n:'Fermenterte gulrøtter',s:'5–10 dager',tags:['2% lake','Ingefær'],d:'Knasende søte gulrøtter med frisk ingefær.',ing:['500 g gulrøtter','500 ml vann','10 g salt','1 ts ingefær'],m:'Skjær i strimler. Lag 2% lake. Pakk glass. 5–10 dager ved 20°C.'},
+  {id:'r4',cat:'grønnsaker',n:'Hvitløk i honning',s:'4–6 uker',tags:['Ingen salt','Søt'],d:'Myk hvitløk i naturlig søt lake.',ing:['200 g skrelt hvitløk','ca. 250 g rå honning'],m:'Legg hvitløk i glass, hell honning over. Løsne lokket daglig. Klar etter 4–6 uker.'},
+  {id:'r5',cat:'kombucha',n:'Klassisk svart te kombucha',s:'F1 10–14 dager',tags:['Svart te','70 g/L'],d:'Den klassiske – robust og balansert.',ing:['3 L vann','4 poser svart te','210 g sukker','300 ml startkultur','1 SCOBY'],m:'Brygg te 5 min, løs opp sukker, avkjøl. Tilsett startkultur og SCOBY. F1: 10–14 dager.'},
+  {id:'r6',cat:'kombucha',n:'Grønn te jun kombucha',s:'F2: ingefær+sitron',tags:['Grønn te','75 g/L'],d:'Mildere og mer delikat.',ing:['3 L vann','4 poser grønn te','225 g sukker','300 ml startkultur','1 SCOBY'],m:'Brygg 3 min, avkjøl. F1: 10–14 dager. F2: ingefær+sitron, flaske 2–3 dager.'},
+  {id:'r7',cat:'kefir',n:'Klassisk vannkefir',s:'36–48 timer',tags:['60 g/L sukker','F2: sitron'],d:'Frisk og lett brusende.',ing:['1 L filtrert vann','60 g rårørsukker','30 g kefirkorn'],m:'Løs opp sukker. Tilsett korn, dekk med klut. F1: 36–48 t. F2: sitron+sukker, flaske 12–24 t.'},
+  {id:'r8',cat:'kefir',n:'Sommerbrus – bringebær',s:'Probiotisk brus · F2',tags:['Bringebær','Mynte'],d:'Frisk og fargerik probiotisk brus.',ing:['1 L vannkefir (F1)','100 g bringebær','5 mynteblader','10 g sukker'],m:'Legg bringebær, mynte og sukker i flaske. Hell over kefir. Flaske tett 12–18 t.'},
+  {id:'r9',cat:'baking',n:'Landbrød med surdeig',s:'75% hydrasjon',tags:['75% vann','Surdeig'],d:'Luftig hverdagsbrød med åpen krume.',ing:['450 g hvetemel','50 g rugmel','375 g vann','75 g surdeigsstarter','10 g salt'],m:'Autolyse 45 min. Bulk 5 t (4 strekk). Kald heving 12 t. Stek 250°C med damp.'},
+  {id:'r10',cat:'baking',n:'Focaccia',s:'85% hydrasjon',tags:['85% vann','Olivenolje'],d:'Luftig og oljerik flatbrød.',ing:['500 g hvetemel','425 g vann','10 g surdeigsstarter','12.5 g salt','80 ml olivenolje'],m:'Autolyse 30 min. Bulk 6 t. Oljefylt langpanne. Stek 230°C 22 min.'},
+  {id:'r11',cat:'baking',n:'Napolitansk pizzadeig',s:'65% hydrasjon',tags:['Tørrgjær','Kald heving'],d:'Autentisk tynn bunn.',ing:['500 g tipo 00 mel','325 g vann','1.5 g tørrgjær','12.5 g salt'],m:'Elt 10 min. Kald heving 24–48 t. Stek 280°C+.'},
+];
+var CLBL={grønnsaker:'🌿 Grønnsaker',kombucha:'🍵 Kombucha',kefir:'💧 Vannkefir',baking:'🍞 Baking'};
+
+function rRec(){
+  var libBody=['grønnsaker','kombucha','kefir','baking'].map(function(cat){
+    return '<div class="cat-hdr">'+CLBL[cat]+'</div>'+LIB.filter(function(r){return r.cat===cat;}).map(function(r){return rcCard(r);}).join('');
+  }).join('');
+  var myBody='<button class="add-own" onclick="addMyRec()"><i class="ti ti-plus" aria-hidden="true"></i> Lagre ny oppskrift</button>';
+  if(!S.myRec.length){myBody+='<div class="empty-st">⭐<br>Ingen egne oppskrifter ennå.<br>Lagre dine favoritter her!</div>';}
+  else myBody+=S.myRec.map(function(r,i){return rcCard(r,true,i);}).join('');
+  return '<div class="hdr"><h2>Oppskrifter</h2><p>Bibliotek og eget arkiv</p></div><div class="body" style="padding-bottom:30px">'+
+    folder('lib','📚','var(--moss-light)','Fermenteringsbiblioteket',LIB.length+' kuraterte oppskrifter',libBody)+
+    folder('mine','⭐','var(--warm-light)','Mitt arkiv',S.myRec.length?S.myRec.length+' oppskrift'+(S.myRec.length>1?'er':''):'Ingen ennå',myBody)+
+  '</div>';
+}
+function folder(id,ico,bg,name,sub,inner){
+  var op=S.openF[id];
+  return '<div class="folder"><div class="folder-hdr" onclick="togF(\''+id+'\')"><div class="folder-ico" style="background:'+bg+'">'+ico+'</div><div><div class="folder-name">'+name+'</div><div class="folder-sub">'+sub+'</div></div><i class="ti ti-chevron-right" style="font-size:15px;color:var(--text3);margin-left:auto;transition:transform .2s;'+(op?'transform:rotate(90deg)':'')+'" aria-hidden="true"></i></div><div class="folder-body'+(op?' op':'')+'">'+inner+'</div></div>';
+}
+function togF(id){S.openF[id]=!S.openF[id];render();}
+function rcCard(r,isMine,idx){
+  var op=S.openR[r.id];
+  var tags=r.tags.map(function(t){return '<span class="rctag">'+t+'</span>';}).join('');
+  var detail=op?'<div class="rcd op"><p>'+r.d+'</p><div class="rcd-hdr">Ingredienser</div><ul>'+r.ing.map(function(i){return '<li>'+i+'</li>';}).join('')+'</ul><div class="rcd-hdr">Fremgangsmåte</div><p>'+r.m+'</p>'+(isMine?'<button class="btn-danger" style="padding:8px;font-size:12px;margin-top:9px" onclick="delMyRec('+idx+')"><i class="ti ti-trash" aria-hidden="true"></i> Slett</button>':'')+'</div>':'<div class="rcd"></div>';
+  return '<div class="rc"><div class="rch" onclick="togR(\''+r.id+'\')"><div style="flex:1"><div class="rcn">'+r.n+'</div><div class="rcs">'+r.s+'</div><div class="rctags">'+tags+'</div></div><span style="font-size:12px;color:var(--text3)">'+(op?'▲':'▼')+'</span></div>'+detail+'</div>';
+}
+function togR(id){S.openR[id]=!S.openR[id];render();}
+function addMyRec(){var name=prompt('Navn på oppskriften:')||'Min oppskrift';S.myRec.unshift({id:'my'+Date.now(),n:name,s:'Egendefinert',tags:['Ny'],d:'',ing:[''],m:''});setS('kv_myrec',S.myRec);render();}
+function delMyRec(i){if(!confirm('Slette?'))return;S.myRec.splice(i,1);setS('kv_myrec',S.myRec);render();}
+
+function afterRender(){if(S.screen==='calc')attachSliders();}
+
+if('serviceWorker' in navigator){
+  window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});
+}
+render();
+</script>
+</body>
+</html>

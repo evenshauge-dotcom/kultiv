@@ -1,0 +1,14 @@
+{
+  "name": "Kultiv",
+  "short_name": "Kultiv",
+  "description": "Fermenteringsapp for grønnsaker, kombucha, vannkefir og baking",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#263d26",
+  "theme_color": "#263d26",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
